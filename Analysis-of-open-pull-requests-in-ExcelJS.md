@@ -64,7 +64,7 @@ Features or enhancements with tests or high community interest
 | #2903 | Add support for removing images | Feature | High | Complete | Low | Has extensive tests |
 | #2983 | Add ImageEditAs 'twoCell' option | Feature | Medium | Complete | Low | Image handling improvement |
 | #2991 | Add getFirstWorksheet() method | Feature | Medium | Complete | Low | Safe API addition |
-| #2876 | Fix error adding image | Bug | Medium | Complete | Medium | 1 comment, has tests |
+| #2876 | Fix error adding image | Bug | Medium | Complete | Medium | **Merged to fork** (Issue #24) |
 | #2920 | Optimize merge check performance | Enhancement | Low | Incomplete | Low | Performance improvement |
 
 ### Tier 3: Consider (Review Before Adopting)
@@ -148,14 +148,15 @@ Documentation, maintenance, or unclear value
 - **Adoption Risk:** Low - Single line fix
 - **Status:** **Merged to fork** - See Issue #18, commit daa210b
 
-#### #2876 - Fix Image Addition Error
+#### #2876 - Fix Image Addition Error ✅ **MERGED**
 - **Type:** Bug
 - **Complexity:** Medium (44 additions, 2 deletions, 3 files)
 - **Completeness:** Complete (has integration test)
 - **Salience:** Medium (1 comment requesting merge)
-- **Value:** High - Fixes real user issue
+- **Value:** High - Fixes real user issue when reusing images
 - **Adoption Risk:** Low - Has tests
-- **Recommendation:** **ADOPT** - Well-documented fix
+- **Status:** **Merged to fork** - See Issue #24, commit cdb3dad
+- **What it fixes:** Wrong image references when same image added multiple times non-consecutively
 
 ---
 
@@ -379,11 +380,11 @@ PRs that might conflict with our changes:
 ### Short-term Adoption (Next Month)
 1. #2991 - getFirstWorksheet()
 2. #2962 - Missing 'r' attribute
-3. #2876 - Image addition fix
-4. #2978 - Autofilter fix
+3. ✅ #2876 - Image addition fix (Issue #24)
+4. ✅ #2978 - Autofilter fix (Issue #22)
 5. #2983 - ImageEditAs option
 
-**Estimated Effort:** 1-2 weeks
+**Status:** 2/5 completed
 **Estimated Value:** Medium - API improvements
 
 ### Evaluate for Future (Next Quarter)
@@ -472,7 +473,7 @@ git push origin adopt-upstream-2885
 - ✅ #2915 (merged), ✅ #2973 (merged), #2962, ✅ #2978 (merged), ✅ #2956 (merged), ✅ #2851 (merged)
 
 **Medium Priority - Features (5)**
-- ✅ #2885 (merged), #2991, #2903, #2983, #2876
+- ✅ #2885 (merged), #2991, #2903, #2983, ✅ #2876 (merged)
 
 **Medium Priority - Enhancements (4)**
 - #2867, #2920, #2849, #2847
@@ -488,14 +489,31 @@ git push origin adopt-upstream-2885
 
 ---
 
+## Community Fork Contributions
+
+### Adopted from rmartin93/exceljs-fork
+
+#### Table addRow() Fix ✅ **MERGED**
+- **Source:** https://github.com/rmartin93/exceljs-fork (commit 6b77cea)
+- **Discussion:** https://github.com/exceljs/exceljs/discussions/2987
+- **Value:** **CRITICAL** - Fixes getTable().addRow() workflow for template-based use cases
+- **What it fixes:**
+  - "Cannot read properties of undefined (reading 'length')" error
+  - Missing worksheet references in loaded tables
+  - Table references not expanding dynamically
+  - Excel filter buttons disappearing after save
+- **Status:** **Merged to fork** - See Issue #23, commit cc6912e
+- **Upstream status:** Preparing PR submission
+
 ## Next Steps
 
 1. ✅ ~~**Create tracking issues** for Tier 1 PRs in our fork~~ (Completed: Issues #12, #18-22)
 2. ✅ ~~**Assign priority** based on user needs and fork roadmap~~ (Completed)
 3. ✅ ~~**Begin adoption** with Phase 1 quick wins~~ (Completed: 6 PRs merged)
-4. **Monitor upstream** for new PRs and merged changes
-5. **Update this document** quarterly or when significant PRs appear
-6. **Proceed with Phase 3** - Adopt tested features (#2991, #2962, #2876, #2983)
+4. ✅ ~~**Adopt community fork contributions**~~ (Completed: rmartin93's table addRow fix)
+5. **Monitor upstream** for new PRs and merged changes
+6. **Update this document** quarterly or when significant PRs appear
+7. **Proceed with Phase 3** - Adopt tested features (#2991, #2962, #2876, #2983)
 
 ---
 
