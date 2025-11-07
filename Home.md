@@ -1,7 +1,7 @@
 
 
 ## Analysis of open pull requests
-https://github.com/protobi/protobi-operations/wiki/Security-Assessment-Report--%E2%80%90-November-2025
+https://github.com/protobi/exceljs/wiki/Analysis-of-open-pull-requests-in-ExcelJS
 
 ## Analysis of potential security issues
 TBD
