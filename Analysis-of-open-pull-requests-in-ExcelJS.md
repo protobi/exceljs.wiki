@@ -48,19 +48,19 @@ Complete fixes with community interest and low complexity
 
 | PR | Title | Type | Complexity | Completeness | Salience | Notes |
 |----|-------|------|------------|--------------|----------|-------|
-| #2915 | WorkbookReader sharedString fix | Bug | Low | Incomplete | Medium | 1 comment, affects streaming reads |
-| #2973 | Fix dynamicFilter parsing in tables | Bug | Low | Incomplete | Low | Small, focused fix |
+| #2915 | WorkbookReader sharedString fix | Bug | Low | Incomplete | Medium | **Merged to fork** (Issue #21) |
+| #2973 | Fix dynamicFilter parsing in tables | Bug | Low | Incomplete | Low | **Merged to fork** (Issue #20) |
 | #2962 | Handle missing 'r' attribute | Bug | Medium | Complete | Low | Has tests, handles edge case |
-| #2978 | Fix undefined column autofilter | Bug | Low | Partial | Low | Quick fix |
-| #2956 | Fix dateToExcel() non-numeric | Bug | Low | Incomplete | Low | Simple validation fix |
-| #2851 | Fix boolean read val error | Bug | Low | Incomplete | Low | One-line fix |
+| #2978 | Fix undefined column autofilter | Bug | Low | Partial | Low | **Merged to fork** (Issue #22) |
+| #2956 | Fix dateToExcel() non-numeric | Bug | Low | Incomplete | Low | **Merged to fork** (Issue #19) |
+| #2851 | Fix boolean read val error | Bug | Low | Incomplete | Low | **Merged to fork** (Issue #18) |
 
 ### Tier 2: Medium Priority (Evaluate & Adopt)
 Features or enhancements with tests or high community interest
 
 | PR | Title | Type | Complexity | Completeness | Salience | Notes |
 |----|-------|------|------------|--------------|----------|-------|
-| #2885 | Add 'count' metric for pivot table | Feature | Medium | Complete | Low | Extends our pivot work! |
+| #2885 | Add 'count' metric for pivot table | Feature | Medium | Complete | Low | **Merged to fork** (Issue #12) |
 | #2903 | Add support for removing images | Feature | High | Complete | Low | Has extensive tests |
 | #2983 | Add ImageEditAs 'twoCell' option | Feature | Medium | Complete | Low | Image handling improvement |
 | #2991 | Add getFirstWorksheet() method | Feature | Medium | Complete | Low | Safe API addition |
@@ -94,14 +94,14 @@ Documentation, maintenance, or unclear value
 
 ### Bug Fixes (High Adoption Priority)
 
-#### #2915 - WorkbookReader sharedString Fix
+#### #2915 - WorkbookReader sharedString Fix ✅ **MERGED**
 - **Type:** Bug
 - **Complexity:** Low (2 additions, 3 deletions, 1 file)
 - **Completeness:** Incomplete (no tests)
 - **Salience:** Medium (1 comment with user confirmation)
 - **Value:** High - Fixes data corruption in streaming mode
 - **Adoption Risk:** Low - Small, focused change
-- **Recommendation:** **ADOPT** - Add tests and merge
+- **Status:** **Merged to fork** - See Issue #21, commit daa210b
 
 #### #2962 - Handle Missing 'r' Attribute
 - **Type:** Bug
@@ -112,41 +112,41 @@ Documentation, maintenance, or unclear value
 - **Adoption Risk:** Low - Has tests
 - **Recommendation:** **ADOPT** - Well-tested edge case handler
 
-#### #2973 - Fix dynamicFilter Parsing
+#### #2973 - Fix dynamicFilter Parsing ✅ **MERGED**
 - **Type:** Bug
 - **Complexity:** Low (3 additions, 0 deletions, 1 file)
 - **Completeness:** Incomplete (no tests)
 - **Salience:** Low (0 comments)
 - **Value:** Medium - Fixes table filter parsing
 - **Adoption Risk:** Low - Minimal change
-- **Recommendation:** **ADOPT** - Add test and merge
+- **Status:** **Merged to fork** - See Issue #20, commit daa210b
 
-#### #2978 - Fix Undefined Column Autofilter
+#### #2978 - Fix Undefined Column Autofilter ✅ **MERGED**
 - **Type:** Bug
 - **Complexity:** Low (13 additions, 1 deletion, 3 files)
 - **Completeness:** Partial (has package.json update, unclear if tested)
 - **Salience:** Low (0 comments)
 - **Value:** Medium - Prevents undefined errors
 - **Adoption Risk:** Medium - Need to verify fix
-- **Recommendation:** **TEST FIRST** - Verify fix works
+- **Status:** **Merged to fork** - See Issue #22, commit daa210b
 
-#### #2956 - Fix dateToExcel() Non-Numeric
+#### #2956 - Fix dateToExcel() Non-Numeric ✅ **MERGED**
 - **Type:** Bug
 - **Complexity:** Low (1 addition, 0 deletions, 1 file)
 - **Completeness:** Incomplete (no tests)
 - **Salience:** Low (0 comments)
 - **Value:** Medium - Input validation
 - **Adoption Risk:** Low - One line change
-- **Recommendation:** **ADOPT** - Add test for edge case
+- **Status:** **Merged to fork** - See Issue #19, commit daa210b
 
-#### #2851 - Fix Boolean Read Error
+#### #2851 - Fix Boolean Read Error ✅ **MERGED**
 - **Type:** Bug
 - **Complexity:** Low (1 addition, 1 deletion, 1 file)
 - **Completeness:** Incomplete (no tests)
 - **Salience:** Low (0 comments)
 - **Value:** Medium - Fixes parsing issue
 - **Adoption Risk:** Low - Single line fix
-- **Recommendation:** **ADOPT** - Add test case
+- **Status:** **Merged to fork** - See Issue #18, commit daa210b
 
 #### #2876 - Fix Image Addition Error
 - **Type:** Bug
@@ -161,14 +161,14 @@ Documentation, maintenance, or unclear value
 
 ### Features (Selective Adoption)
 
-#### #2885 - Add 'count' Metric for Pivot Tables
+#### #2885 - Add 'count' Metric for Pivot Tables ✅ **MERGED**
 - **Type:** Feature
 - **Complexity:** Medium (139 additions, 5 deletions, 4 files)
 - **Completeness:** Complete (includes spec and test)
 - **Salience:** Low (0 comments)
 - **Value:** **VERY HIGH** - Extends our pivot table work!
 - **Adoption Risk:** Low - We own this code area
-- **Recommendation:** **ADOPT IMMEDIATELY** - Complements our pivot table enhancements
+- **Status:** **Merged to fork** - See Issue #12, commit 521c379
 - **Fork Benefit:** We're already maintaining pivot tables, this adds value
 
 #### #2991 - Add getFirstWorksheet() Method
@@ -274,22 +274,22 @@ Documentation, maintenance, or unclear value
 
 ## Adoption Strategy
 
-### Phase 1: Quick Wins (Week 1)
+### Phase 1: Quick Wins (Week 1) ✅ **COMPLETED**
 Adopt low-complexity bug fixes with clear value:
-1. #2915 - WorkbookReader sharedString fix
-2. #2973 - dynamicFilter parsing
-3. #2956 - dateToExcel() validation
-4. #2851 - Boolean read fix
-5. #2978 - Autofilter undefined fix
+1. ✅ #2915 - WorkbookReader sharedString fix (Issue #21)
+2. ✅ #2973 - dynamicFilter parsing (Issue #20)
+3. ✅ #2956 - dateToExcel() validation (Issue #19)
+4. ✅ #2851 - Boolean read fix (Issue #18)
+5. ✅ #2978 - Autofilter undefined fix (Issue #22)
 
-**Effort:** 1-2 days
+**Status:** Completed - All merged in commit daa210b
 **Value:** Immediate stability improvements
 
-### Phase 2: Pivot Table Enhancement (Week 2)
+### Phase 2: Pivot Table Enhancement (Week 2) ✅ **COMPLETED**
 Adopt pivot table count metric:
-1. #2885 - Add 'count' metric for pivot tables
+1. ✅ #2885 - Add 'count' metric for pivot tables (Issue #12)
 
-**Effort:** 1-2 days
+**Status:** Completed - Merged in commit 521c379
 **Value:** High - extends our competitive advantage in pivot tables
 
 ### Phase 3: Tested Features (Weeks 3-4)
@@ -366,15 +366,15 @@ PRs that might conflict with our changes:
 
 ## Recommendations Summary
 
-### Immediate Adoption (This Sprint)
-1. #2915 - WorkbookReader fix (add tests)
-2. #2885 - Pivot count metric (**HIGH VALUE**)
-3. #2973 - dynamicFilter fix
-4. #2956 - dateToExcel() fix
-5. #2851 - Boolean fix
+### Immediate Adoption (This Sprint) ✅ **COMPLETED**
+1. ✅ #2915 - WorkbookReader fix (Issue #21)
+2. ✅ #2885 - Pivot count metric (**HIGH VALUE**) (Issue #12)
+3. ✅ #2973 - dynamicFilter fix (Issue #20)
+4. ✅ #2956 - dateToExcel() fix (Issue #19)
+5. ✅ #2851 - Boolean fix (Issue #18)
 
-**Estimated Effort:** 3-5 days
-**Estimated Value:** High - stability + pivot enhancement
+**Status:** All merged to fork (commits 521c379, daa210b)
+**Value:** High - stability + pivot enhancement
 
 ### Short-term Adoption (Next Month)
 1. #2991 - getFirstWorksheet()
@@ -469,10 +469,10 @@ git push origin adopt-upstream-2885
 ### All 100 Open PRs by Category
 
 **High Priority - Bug Fixes (6)**
-- #2915, #2973, #2962, #2978, #2956, #2851
+- ✅ #2915 (merged), ✅ #2973 (merged), #2962, ✅ #2978 (merged), ✅ #2956 (merged), ✅ #2851 (merged)
 
 **Medium Priority - Features (5)**
-- #2885, #2991, #2903, #2983, #2876
+- ✅ #2885 (merged), #2991, #2903, #2983, #2876
 
 **Medium Priority - Enhancements (4)**
 - #2867, #2920, #2849, #2847
@@ -490,11 +490,12 @@ git push origin adopt-upstream-2885
 
 ## Next Steps
 
-1. **Create tracking issues** for Tier 1 PRs in our fork
-2. **Assign priority** based on user needs and fork roadmap
-3. **Begin adoption** with Phase 1 quick wins
+1. ✅ ~~**Create tracking issues** for Tier 1 PRs in our fork~~ (Completed: Issues #12, #18-22)
+2. ✅ ~~**Assign priority** based on user needs and fork roadmap~~ (Completed)
+3. ✅ ~~**Begin adoption** with Phase 1 quick wins~~ (Completed: 6 PRs merged)
 4. **Monitor upstream** for new PRs and merged changes
 5. **Update this document** quarterly or when significant PRs appear
+6. **Proceed with Phase 3** - Adopt tested features (#2991, #2962, #2876, #2983)
 
 ---
 
