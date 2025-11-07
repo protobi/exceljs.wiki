@@ -1,531 +1,503 @@
-# Issue #806: SQL Column Naming Conventions Analysis
+# ExcelJS Upstream Pull Request Analysis
+
+**Analysis Date:** 2025-11-07
+**Repository:** exceljs/exceljs
+**Total Open PRs:** 100
+**Analysis Period:** July 2024 - November 2025
 
 ## Executive Summary
 
-The SQL generator has evolved organically over time, resulting in **three distinct naming conventions** used inconsistently across the codebase:
+This analysis reviews all open pull requests in the upstream ExcelJS repository to identify candidates for adoption into our fork. PRs are classified by type, complexity, completeness, and community engagement to prioritize which changes would provide the most value.
 
-1. **Leading underscores** (`_pct`, `_freq`, `_bas`)
-2. **Leading dollar signs** (`$basis`, `$mean`, `$sum`)
-3. **Positional/semantic references** (`by0`, `by1`, `_kid0`, `_target`, `_base`)
+### Key Findings
 
-This analysis inventories current usage, evaluates trade-offs, and provides recommendations for standardization.
+- **100 open PRs** spanning 16 months, indicating maintenance challenges in upstream
+- **High-value targets:** 15-20 PRs with tests, clear bug fixes, or requested features
+- **Quick wins:** 10-15 low-complexity bug fixes that could be adopted immediately
+- **Community interest:** Several PRs have multiple comments indicating demand
 
----
+### Classification Criteria
 
-## Current State Inventory
+**Type:**
+- **Feature:** New functionality (e.g., "feat:", "Add support for")
+- **Bug:** Fixes for existing issues (e.g., "Fix", "Resolved")
+- **Enhancement:** Improvements to existing features (e.g., "Update", "Improve", "optimize")
+- **Maintenance:** Dependencies, documentation, refactoring
 
-### 1. Column Names for Statistical Measures
+**Complexity:**
+- **Low:** < 50 lines changed, < 3 files affected
+- **Medium:** 50-200 lines changed, 3-6 files affected
+- **High:** > 200 lines changed or > 6 files affected
 
-#### A. Leading Underscore Convention (`_name`)
-**Used in:**
-- Older code and some output columns
-- Intermediate CTE columns
-- `_pct` - percentage (freq/basis)
-- `_freq` - frequency count
-- `_bas` - basis (deprecated form)
-- `_basisunwtd` - unweighted basis
-- `_qty` - generic quantity
-- `_val` - value in value-frequency tables
-- `_key` - element key identifier
+**Completeness:**
+- **Complete:** Includes unit tests and/or integration tests
+- **Partial:** Has documentation or examples but no tests
+- **Incomplete:** Code changes only, no tests or docs
 
-**Example from `writeSqlGroup`:**
-```sql
-SELECT _key, _val, _freq FROM _vals
-SELECT *, CASE WHEN "$basis" > 0 THEN _freq / "$basis" ELSE NULL END AS _pct
-```
-
-**Occurrences:** ~200+ uses in sql-generator.js
-
-#### B. Leading Dollar Sign Convention (`$name`)
-**Used in:**
-- Standardized statistical measures
-- Newer code (since ~2018)
-- Quoted column names (SQL requirement)
-- `$basis` - weighted or unweighted sample size
-- `$basisUnweighted` - explicit unweighted count
-- `$mean` - arithmetic mean
-- `$sum` - sum of values
-- `$min` - minimum value
-- `$max` - maximum value
-- `$median` - median value
-- `$variance` - variance
-- `$stddev` / `$stdev` - standard deviation
-- `$ratio` - ratio calculations
-
-**Example from `writeSqlGroup`:**
-```sql
-SELECT
-  COUNT(*) AS "$basis",
-  AVG(column) AS "$mean",
-  SUM(column) AS "$sum",
-  MIN(column) AS "$min",
-  MAX(column) AS "$max",
-  STDDEV_SAMP(column) AS "$stddev",
-  APPROXIMATE_MEDIAN(column) AS "$median"
-```
-
-**Occurrences:** ~100+ uses in sql-generator.js
-
-**Note:** Dollar-sign columns **must be quoted** in SQL: `"$basis"` not `$basis`
-
-### 2. Common Table Expression (CTE) Names
-
-**All use leading underscore convention:**
-- `_target` - filtered source data
-- `_base` - base aggregation level
-- `_body` - main query body
-- `_stats` - statistical aggregations
-- `_vals` - value-frequency pairs
-- `_merged` - joined results
-- `_basis` - basis calculation (single value)
-- `_prep` - preparatory calculations
-- `_risk` - risk/survival analysis
-- `_censored` - censored observations (Kaplan-Meier)
-
-**Occurrences:** ~80+ CTE uses
-
-### 3. Positional/Semantic Column References
-
-**Used in crosstab and nested dimensions:**
-- `by0`, `by1`, `by2` - breakdown dimensions by position
-- `_kid0`, `_kid1` - child element positions
-- `_dim` - dimension identifier
-- Element keys directly (e.g., `specialty`, `region`)
-
-**Example from `writeSqlTuple`:**
-```sql
-SELECT
-  _base.${self.toSafeColumnIdentifier(byKey)} AS by${byIdx}
-```
+**Salience (Community Interest):**
+- **High:** 3+ comments
+- **Medium:** 1-2 comments
+- **Low:** 0 comments
 
 ---
 
-## Analysis by Question
+## Priority Rankings
 
-### Q1: Leading underscores, leading dollar signs, or something else?
+### Tier 1: High Priority (Adopt Soon)
+Complete fixes with community interest and low complexity
 
-#### Option A: **Leading Underscores** (`_pct`, `_freq`, `_mean`)
+| PR | Title | Type | Complexity | Completeness | Salience | Notes |
+|----|-------|------|------------|--------------|----------|-------|
+| #2915 | WorkbookReader sharedString fix | Bug | Low | Incomplete | Medium | 1 comment, affects streaming reads |
+| #2973 | Fix dynamicFilter parsing in tables | Bug | Low | Incomplete | Low | Small, focused fix |
+| #2962 | Handle missing 'r' attribute | Bug | Medium | Complete | Low | Has tests, handles edge case |
+| #2978 | Fix undefined column autofilter | Bug | Low | Partial | Low | Quick fix |
+| #2956 | Fix dateToExcel() non-numeric | Bug | Low | Incomplete | Low | Simple validation fix |
+| #2851 | Fix boolean read val error | Bug | Low | Incomplete | Low | One-line fix |
 
-**Pros:**
-- Already used for CTEs (consistent within SQL)
-- No SQL quoting required
-- Lower visual noise
-- Common convention in many SQL codebases
-- Easy to type
+### Tier 2: Medium Priority (Evaluate & Adopt)
+Features or enhancements with tests or high community interest
 
-**Cons:**
-- Higher collision risk with user data columns
-  - Example: User might have `_status`, `_count`, `_total` columns
-- No semantic distinction between internal vs. statistical columns
-- Not reserved/protected in SQL standards
+| PR | Title | Type | Complexity | Completeness | Salience | Notes |
+|----|-------|------|------------|--------------|----------|-------|
+| #2885 | Add 'count' metric for pivot table | Feature | Medium | Complete | Low | Extends our pivot work! |
+| #2903 | Add support for removing images | Feature | High | Complete | Low | Has extensive tests |
+| #2983 | Add ImageEditAs 'twoCell' option | Feature | Medium | Complete | Low | Image handling improvement |
+| #2991 | Add getFirstWorksheet() method | Feature | Medium | Complete | Low | Safe API addition |
+| #2876 | Fix error adding image | Bug | Medium | Complete | Medium | 1 comment, has tests |
+| #2920 | Optimize merge check performance | Enhancement | Low | Incomplete | Low | Performance improvement |
 
-**Collision Risk:** MEDIUM-HIGH
-- Many datasets use `_` prefix for private/internal columns
-- Common in ETL pipelines (e.g., `_created_at`, `_updated_at`)
+### Tier 3: Consider (Review Before Adopting)
+High complexity or incomplete, but potentially valuable
 
-#### Option B: **Leading Dollar Signs** (`$pct`, `$freq`, `$mean`)
+| PR | Title | Type | Complexity | Completeness | Salience | Notes |
+|----|-------|------|------------|--------------|----------|-------|
+| #2867 | Performance: styleCacheMode | Enhancement | High | Complete | Low | 3x performance, needs review |
+| #2891 | Dependencies bump + fixes | Maintenance | Medium | Partial | High | 4 comments, security updates |
+| #2849 | Web-native streams support | Feature | High | Complete | Medium | 1 comment, modern API |
+| #2924 | Fix Anchor positioning | Bug | High | Partial | Low | Large change, complex |
+| #2847 | Stream addImage support | Feature | High | Complete | Low | Tests included |
 
-**Pros:**
-- **Very low collision risk** - rare in user data
-- Clear semantic signal ("this is a computed statistic")
-- Already established in codebase for statistical measures
-- Consistent with MongoDB aggregation operators
-- Consistent with Protobi-angular JSON API
+### Tier 4: Low Priority (Monitor)
+Documentation, maintenance, or unclear value
 
-**Cons:**
-- **Requires SQL quoting:** Must write `"$basis"` not `$basis`
-  - Adds visual noise
-  - Easy to forget, causes SQL errors
-- Not universally supported (though PostgreSQL/Vertica handle it)
-- Slightly awkward to type
-
-**Collision Risk:** VERY LOW
-- Users rarely prefix columns with `$`
-- Dollar sign typically reserved for system use
-
-#### Option C: **Double Underscore Prefix** (`__pct`, `__freq`, `__mean`)
-
-**Pros:**
-- Even lower collision risk than single underscore
-- No SQL quoting required
-- Clear "system reserved" signal
-- Used in some frameworks (Python, Django ORM)
-
-**Cons:**
-- Not currently used in codebase (requires migration)
-- Longer to type
-- Less common convention
-
-#### Option D: **Namespaced Prefix** (`pb_pct`, `protobi_freq`)
-
-**Pros:**
-- **Lowest collision risk** (assuming clients don't use `pb_` prefix)
-- No SQL quoting required
-- Explicit ownership
-
-**Cons:**
-- Verbose - adds 3-8 characters per column
-- Not currently used (requires full migration)
-- Makes SQL queries longer/harder to read
-
-#### **RECOMMENDATION:**
-
-**Hybrid approach:**
-1. **Use `$` prefix for standardized statistical measures**
-   - `$basis`, `$mean`, `$sum`, `$min`, `$max`, `$median`, `$variance`, `$stddev`
-   - These are semantic statistics with precise definitions
-   - Low collision risk worth the quoting requirement
-   - Already established pattern
-
-2. **Use `_` prefix for internal/intermediate columns**
-   - `_pct` (calculated as freq/basis)
-   - `_freq` (raw frequency)
-   - `_key`, `_val` (structural metadata)
-   - `_qty` (generic quantities)
-   - CTE names (`_target`, `_base`, `_body`, etc.)
-
-3. **Rationale:**
-   - `$` columns represent **"what you want to know"** (meaningful statistics)
-   - `_` columns represent **"how we calculated it"** (intermediate values)
-   - This aligns with current usage patterns
-   - Minimizes migration effort
+| PR | Title | Type | Complexity | Completeness | Salience | Notes |
+|----|-------|------|------------|--------------|----------|-------|
+| #2989 | Fix archiver dependency | Maintenance | Low | Incomplete | Medium | Security, but minimal change |
+| #2869 | Bump unzipper version | Maintenance | Low | Incomplete | Low | Dependency update |
+| #2912 | Fix Chinese docs typo | Maintenance | Low | Incomplete | Low | Documentation |
+| #2783 | Fix image embedding docs | Maintenance | Low | Incomplete | Low | Documentation |
 
 ---
 
-### Q2: Absolute names vs. positional/semantic references?
+## Detailed PR Analysis
 
-#### Current Hybrid Approach:
+### Bug Fixes (High Adoption Priority)
 
-**Absolute Names (Element Keys):**
-```sql
-SELECT specialty, region, COUNT(*) as "$basis"
-FROM table
-GROUP BY specialty, region
-```
+#### #2915 - WorkbookReader sharedString Fix
+- **Type:** Bug
+- **Complexity:** Low (2 additions, 3 deletions, 1 file)
+- **Completeness:** Incomplete (no tests)
+- **Salience:** Medium (1 comment with user confirmation)
+- **Value:** High - Fixes data corruption in streaming mode
+- **Adoption Risk:** Low - Small, focused change
+- **Recommendation:** **ADOPT** - Add tests and merge
 
-**Pros:**
-- Clear, readable SQL
-- Debuggable - can see what you're grouping by
-- Matches source data
+#### #2962 - Handle Missing 'r' Attribute
+- **Type:** Bug
+- **Complexity:** Medium (69 additions, 0 deletions, 3 files)
+- **Completeness:** Complete (includes spec and test xlsx)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Handles malformed Excel files
+- **Adoption Risk:** Low - Has tests
+- **Recommendation:** **ADOPT** - Well-tested edge case handler
 
-**Cons:**
-- Requires sanitization to prevent SQL injection
-- Difficult to write generic code
-- Column names may conflict with SQL keywords
+#### #2973 - Fix dynamicFilter Parsing
+- **Type:** Bug
+- **Complexity:** Low (3 additions, 0 deletions, 1 file)
+- **Completeness:** Incomplete (no tests)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Fixes table filter parsing
+- **Adoption Risk:** Low - Minimal change
+- **Recommendation:** **ADOPT** - Add test and merge
 
-**Positional References:**
-```sql
-SELECT
-  _base.specialty AS by0,
-  _base.region AS by1,
-  COUNT(*) as "$basis"
-```
+#### #2978 - Fix Undefined Column Autofilter
+- **Type:** Bug
+- **Complexity:** Low (13 additions, 1 deletion, 3 files)
+- **Completeness:** Partial (has package.json update, unclear if tested)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Prevents undefined errors
+- **Adoption Risk:** Medium - Need to verify fix
+- **Recommendation:** **TEST FIRST** - Verify fix works
 
-**Pros:**
-- Generic code can handle any dimension
-- No sanitization needed for positional names
-- Easier to write framework code
-- Consistent interface regardless of element names
+#### #2956 - Fix dateToExcel() Non-Numeric
+- **Type:** Bug
+- **Complexity:** Low (1 addition, 0 deletions, 1 file)
+- **Completeness:** Incomplete (no tests)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Input validation
+- **Adoption Risk:** Low - One line change
+- **Recommendation:** **ADOPT** - Add test for edge case
 
-**Cons:**
-- Less readable for humans debugging SQL
-- Requires documentation to understand which position means what
-- Client code must know the position mapping
+#### #2851 - Fix Boolean Read Error
+- **Type:** Bug
+- **Complexity:** Low (1 addition, 1 deletion, 1 file)
+- **Completeness:** Incomplete (no tests)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Fixes parsing issue
+- **Adoption Risk:** Low - Single line fix
+- **Recommendation:** **ADOPT** - Add test case
 
-#### **RECOMMENDATION:**
-
-**Continue hybrid approach with clear rules:**
-
-1. **Use absolute element keys in source CTEs:**
-   ```sql
-   WITH _target AS (
-     SELECT specialty, region, weight
-     FROM table
-     WHERE conditions
-   )
-   ```
-   - Maintains readability
-   - Easy to debug
-   - Clear data lineage
-
-2. **Use positional references in nested/crossed dimensions:**
-   ```sql
-   SELECT
-     by0, by1, by2,  -- positions clear from context
-     COUNT(*) AS "$basis"
-   FROM _base
-   GROUP BY by0, by1, by2
-   ```
-   - When dimension count is variable
-   - When generating repetitive code
-   - In crosstabs and multi-level breakdowns
-
-3. **Document position mapping in comments:**
-   ```sql
-   /* by0=specialty, by1=region, by2=year */
-   SELECT by0, by1, by2, "$basis"
-   ```
-
-4. **Use semantic names for special roles:**
-   - `_this` - current element value
-   - `_parent` - parent dimension
-   - `_weight` - weight column
-   - `_qty` - quantity being measured
+#### #2876 - Fix Image Addition Error
+- **Type:** Bug
+- **Complexity:** Medium (44 additions, 2 deletions, 3 files)
+- **Completeness:** Complete (has integration test)
+- **Salience:** Medium (1 comment requesting merge)
+- **Value:** High - Fixes real user issue
+- **Adoption Risk:** Low - Has tests
+- **Recommendation:** **ADOPT** - Well-documented fix
 
 ---
 
-### Q3: Inventory by SQL Generator Method
+### Features (Selective Adoption)
 
-#### Methods Using `$` (Dollar Sign) Conventions:
+#### #2885 - Add 'count' Metric for Pivot Tables
+- **Type:** Feature
+- **Complexity:** Medium (139 additions, 5 deletions, 4 files)
+- **Completeness:** Complete (includes spec and test)
+- **Salience:** Low (0 comments)
+- **Value:** **VERY HIGH** - Extends our pivot table work!
+- **Adoption Risk:** Low - We own this code area
+- **Recommendation:** **ADOPT IMMEDIATELY** - Complements our pivot table enhancements
+- **Fork Benefit:** We're already maintaining pivot tables, this adds value
 
-| Method | Stats Generated | Notes |
-|--------|----------------|-------|
-| `writeSqlGroup` | `$basis`, `$mean`, `$min`, `$max`, `$stddev`, `$median` | Primary group statistics |
-| `writeSqlGroupCrossed` | `$basis`, `$mean` | Crossed dimensions |
-| `writeSqlTuple` | `$basis`, `$basisUnweighted`, `$sum`, `$mean`, `$variance` | Tuple analysis with full stats |
-| `writeSqlTupleCompact` | `$basis`, `$sum`, `$mean` | Compact tuple representation |
-| `writeSqlMoments` | `$basis`, `$sum`, `$mean`, `$variance` | Statistical moments |
-| `writeSqlElementCrossed` | `$basis`, `$mean` | Element-level crossing |
-| `writeSqlKaplanMeier` | `$basis` | Survival analysis basis |
-| `getSelectableQuantityCompactBrief` | `$mean`, `$sum` | Determines compact-to statistic |
+#### #2991 - Add getFirstWorksheet() Method
+- **Type:** Feature
+- **Complexity:** Medium (76 additions, 0 deletions, 4 files)
+- **Completeness:** Complete (includes unit tests and types)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Safe API for common pattern
+- **Adoption Risk:** Low - Well-tested
+- **Recommendation:** **ADOPT** - Low risk, useful utility
 
-**Total:** 10 methods, ~150 occurrences
+#### #2903 - Add Image Removal Support
+- **Type:** Feature
+- **Complexity:** High (199 additions, 4 deletions, 6 files)
+- **Completeness:** Complete (extensive integration tests)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Completes image API
+- **Adoption Risk:** Medium - Large change
+- **Recommendation:** **EVALUATE** - Useful but test thoroughly
 
-#### Methods Using `_` (Underscore) Conventions:
-
-| Method | Columns Generated | Notes |
-|--------|------------------|-------|
-| `writeSqlGroup` | `_key`, `_val`, `_freq`, `_pct` | Value-frequency tables |
-| `writeSqlGroupCrossed` | `_freq`, `_pct` | Crossed frequencies |
-| `writeSqlTuple` | `freq`, `bas`, `_pct`, `_basisunwtd` | Mixed convention! |
-| `writeSqlCompactCrosstab` | `freq`, `bas`, `_pct`, `_basisunwtd` | Crosstab outputs |
-| `writeSqlCompactTable` | `freq`, `_pct`, `bas` | Table outputs |
-| `writeSqlCompactTableColumn` | `freq`, `_pct`, `bas`, `_basisunwtd` | Column-wise aggregation |
-| `writeSqlCrosstabColumnChart` | `_freq_` (suffixed) | Special chart format |
-| `writeSqlKaplanMeier` | `freq`, `_pct` | Survival curves |
-
-**Total:** 15 methods, ~200 occurrences
-
-**CTEs (all methods):** `_target`, `_base`, `_body`, `_stats`, `_vals`, `_merged`, `_basis`
-
-#### Methods Using Positional References:
-
-| Method | References | Notes |
-|--------|-----------|-------|
-| `writeSqlTuple` | `by0`, `by1`, `by2` | Breakdown dimensions |
-| `writeSqlTupleCompact` | `by0`, `by1` | Compact tuples |
-| `writeSqlCrosstabColumnChart` | `_freq_` (numeric suffix) | Column indices |
-| `expandify` | `by${i}` | Dynamic generation |
-
-**Total:** 4 methods using positional patterns
+#### #2983 - Add ImageEditAs 'twoCell' Option
+- **Type:** Feature
+- **Complexity:** Medium (56 additions, 1 deletion, 4 files)
+- **Completeness:** Complete (has integration test)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Image positioning control
+- **Adoption Risk:** Low - Well-defined scope
+- **Recommendation:** **ADOPT** - Useful feature with tests
 
 ---
 
-## Current Inconsistencies Found
+### Enhancements (Evaluate Value)
 
-### 1. **Basis Naming**
-- `$basis` (quoted, in SELECT)
-- `_basis` (unquoted, as CTE name)
-- `bas` (unquoted, in some outputs)
-- `_bas` (unquoted, abbreviated)
+#### #2867 - Performance: styleCacheMode
+- **Type:** Enhancement
+- **Complexity:** High (757 additions, 41 deletions, 12 files)
+- **Completeness:** Complete (has benchmark and tests)
+- **Salience:** Low (0 comments)
+- **Value:** High - Claims 3x performance improvement
+- **Adoption Risk:** High - Large architectural change
+- **Recommendation:** **EVALUATE CAREFULLY** - Benchmark in our use cases first
+- **Notes:** Could be significant for style-heavy workbooks
 
-### 2. **Frequency Naming**
-- `_freq` (unquoted)
-- `freq` (unquoted, in outputs)
+#### #2920 - Optimize Merge Check Performance
+- **Type:** Enhancement
+- **Complexity:** Low (10 additions, 8 deletions, 1 file)
+- **Completeness:** Incomplete (no tests)
+- **Salience:** Low (0 comments)
+- **Value:** Medium - Performance for large sheets
+- **Adoption Risk:** Medium - Algorithm change needs validation
+- **Recommendation:** **TEST** - Benchmark before/after
 
-### 3. **Percentage Naming**
-- `_pct` (everywhere)
-- No `$pct` equivalent
+#### #2849 - Web-Native Streams Support
+- **Type:** Enhancement
+- **Complexity:** High (116 additions, 20 deletions, 7 files)
+- **Completeness:** Complete (has tests)
+- **Salience:** Medium (1 comment about OOM)
+- **Value:** High - Modern API, browser compatibility
+- **Adoption Risk:** High - Affects core streaming
+- **Recommendation:** **MONITOR** - Important for future, but risky
 
-### 4. **Unweighted Basis**
-- `$basisUnweighted` (camelCase)
-- `_basisunwtd` (lowercase, abbreviated)
+#### #2809 - Add Quote Prefix Feature
+- **Type:** Enhancement
+- **Complexity:** Medium (136 additions, 14 deletions, 9 files)
+- **Completeness:** Partial (has escape test)
+- **Salience:** Low (0 comments)
+- **Value:** Low - Niche Excel feature
+- **Adoption Risk:** Medium - Affects cell rendering
+- **Recommendation:** **SKIP** - Low priority feature
 
-### 5. **Standard Deviation**
-- `$stddev` (full word)
-- `$stdev` (abbreviated)
+---
+
+### Maintenance (Low Priority for Fork)
+
+#### #2891 - Dependencies Bump + Fixes
+- **Type:** Maintenance
+- **Complexity:** Medium (36 additions, 35 deletions, 3 files)
+- **Completeness:** Partial (package.json updates)
+- **Salience:** High (4 comments, maintainability concerns)
+- **Value:** Medium - Security and compatibility
+- **Adoption Risk:** Medium - Could break things
+- **Recommendation:** **EVALUATE** - Check for security issues
+
+#### #2989 - Fix Archiver Transitive Dependencies
+- **Type:** Maintenance
+- **Complexity:** Low (1 addition, 1 deletion, 1 file)
+- **Completeness:** Incomplete (package.json only)
+- **Salience:** Medium (2 comments from author)
+- **Value:** Low - Security tooling issue
+- **Adoption Risk:** Low - Version bump
+- **Recommendation:** **SKIP** - Not urgent
+
+#### #2869 - Bump Unzipper Version
+- **Type:** Maintenance
+- **Complexity:** Low (2 additions, 2 deletions, 1 file)
+- **Completeness:** Incomplete (package.json only)
+- **Salience:** Low (0 comments)
+- **Value:** Low - Dependency update
+- **Adoption Risk:** Low - Version bump
+- **Recommendation:** **SKIP** - Low priority
+
+---
+
+## Adoption Strategy
+
+### Phase 1: Quick Wins (Week 1)
+Adopt low-complexity bug fixes with clear value:
+1. #2915 - WorkbookReader sharedString fix
+2. #2973 - dynamicFilter parsing
+3. #2956 - dateToExcel() validation
+4. #2851 - Boolean read fix
+5. #2978 - Autofilter undefined fix
+
+**Effort:** 1-2 days
+**Value:** Immediate stability improvements
+
+### Phase 2: Pivot Table Enhancement (Week 2)
+Adopt pivot table count metric:
+1. #2885 - Add 'count' metric for pivot tables
+
+**Effort:** 1-2 days
+**Value:** High - extends our competitive advantage in pivot tables
+
+### Phase 3: Tested Features (Weeks 3-4)
+Adopt well-tested features:
+1. #2991 - getFirstWorksheet() method
+2. #2962 - Missing 'r' attribute handling
+3. #2876 - Image addition fix
+4. #2983 - ImageEditAs 'twoCell' option
+
+**Effort:** 3-5 days
+**Value:** API improvements and edge case handling
+
+### Phase 4: Evaluate & Test (Month 2)
+Review high-complexity changes:
+1. #2867 - Performance styleCacheMode (benchmark first)
+2. #2903 - Image removal support (test thoroughly)
+3. #2849 - Web streams (evaluate for future)
+
+**Effort:** 1-2 weeks
+**Value:** Significant but requires careful validation
+
+---
+
+## Risk Assessment
+
+### Low Risk PRs (Safe to Adopt)
+- Single-file, < 20 line changes
+- Clear bug fixes with obvious solutions
+- PRs with comprehensive tests
+- **Count:** ~15 PRs
+
+### Medium Risk PRs (Test Before Adopting)
+- 20-100 line changes
+- Multiple file modifications
+- Partial test coverage
+- **Count:** ~25 PRs
+
+### High Risk PRs (Careful Review Required)
+- > 100 line changes
+- Architectural changes
+- Performance optimizations (need benchmarking)
+- No tests or unclear value
+- **Count:** ~15 PRs
+
+### Skip / Not Applicable
+- Documentation-only changes (unless critical)
+- Maintenance PRs (handle separately)
+- Unclear or abandoned PRs
+- **Count:** ~45 PRs
+
+---
+
+## Fork-Specific Considerations
+
+### Our Strengths
+We are actively maintaining:
+- **Pivot tables** - We should adopt #2885 (count metric)
+- **Multiple pivot tables from same source** - Our recent fix
+- **XML escaping** - Our recent fix
+- **Column width control** - Our recent enhancement
+
+### Complementary PRs
+These PRs align with our fork's focus:
+1. **#2885** - Pivot table count metric (HIGH PRIORITY)
+2. **#2867** - Style performance (if we have style-heavy use cases)
+3. **#2920** - Merge cell performance (if relevant to our users)
+
+### Conflict Potential
+PRs that might conflict with our changes:
+- Any pivot table modifications (low risk, we're ahead)
+- Worksheet relationship changes (might conflict with our tableNumber fix)
 
 ---
 
 ## Recommendations Summary
 
-### Naming Convention Standards
+### Immediate Adoption (This Sprint)
+1. #2915 - WorkbookReader fix (add tests)
+2. #2885 - Pivot count metric (**HIGH VALUE**)
+3. #2973 - dynamicFilter fix
+4. #2956 - dateToExcel() fix
+5. #2851 - Boolean fix
 
-| Type | Convention | Example | Quoting |
-|------|-----------|---------|---------|
-| **Statistical measures** | `$name` | `$basis`, `$mean`, `$sum` | REQUIRED: `"$basis"` |
-| **Calculated columns** | `_name` | `_pct`, `_freq` | Not required |
-| **Structural metadata** | `_name` | `_key`, `_val`, `_qty` | Not required |
-| **CTEs** | `_name` | `_target`, `_base`, `_body` | Not required |
-| **Position references** | `by{N}` | `by0`, `by1`, `by2` | Not required |
-| **Element keys** | as-is | `specialty`, `region` | Quote if needed |
+**Estimated Effort:** 3-5 days
+**Estimated Value:** High - stability + pivot enhancement
 
-### Standardized Vocabulary
+### Short-term Adoption (Next Month)
+1. #2991 - getFirstWorksheet()
+2. #2962 - Missing 'r' attribute
+3. #2876 - Image addition fix
+4. #2978 - Autofilter fix
+5. #2983 - ImageEditAs option
 
-| Measure | Standard Name | Alias (deprecated) | Definition |
-|---------|--------------|-------------------|------------|
-| Sample size (weighted) | `$basis` | `bas`, `_bas`, `_basis` | Weighted count or COUNT(*) |
-| Sample size (unweighted) | `$basisUnweighted` | `_basisunwtd` | COUNT(*) always |
-| Frequency | `_freq` | `freq` | Raw count in category |
-| Percentage | `_pct` | `pct` | _freq / $basis |
-| Mean | `$mean` | `_mean` | AVG() |
-| Sum | `$sum` | `sum`, `_sum` | SUM() |
-| Minimum | `$min` | | MIN() |
-| Maximum | `$max` | | MAX() |
-| Median | `$median` | | APPROXIMATE_MEDIAN() |
-| Standard deviation | `$stddev` | `$stdev` | STDDEV_SAMP() |
-| Variance | `$variance` | `$var` | VAR_SAMP() |
-| Ratio | `$ratio` | | Custom calculation |
+**Estimated Effort:** 1-2 weeks
+**Estimated Value:** Medium - API improvements
 
----
+### Evaluate for Future (Next Quarter)
+1. #2867 - Style performance (benchmark required)
+2. #2903 - Image removal
+3. #2849 - Web streams
+4. #2920 - Merge performance
 
-## Migration Strategy
-
-### Phase 1: Add Standardized Names (Non-Breaking)
-1. Generate both old and new column names in SQL
-2. Update client code to prefer new names, fall back to old
-3. Add deprecation warnings in logs
-
-### Phase 2: Update Tests
-1. Update test expectations to use new names
-2. Ensure all test queries pass with new conventions
-
-### Phase 3: Update Client Code
-1. Search and replace column references in views
-2. Update JavaScript/Backbone code accessing data
-3. Update Excel/PowerPoint export code
-
-### Phase 4: Remove Old Names (Breaking)
-1. Remove generation of deprecated column names
-2. Update all remaining references
-3. Bump major version
-
-### Estimated Effort:
-- **Phase 1:** 8-16 hours (generator code changes)
-- **Phase 2:** 4-8 hours (test updates)
-- **Phase 3:** 16-24 hours (client code changes, ~66+ view files, ~77+ references)
-- **Phase 4:** 2-4 hours (cleanup)
-
-**Total:** 30-52 hours (4-6.5 days)
+**Estimated Effort:** 2-4 weeks
+**Estimated Value:** Potentially high, needs validation
 
 ---
 
-## Security Considerations
+## Process Guidelines
 
-### SQL Injection Risks
+### Before Adopting Any PR
 
-**Current Protection:**
-- `toSafeColumnIdentifier()` - escapes column names
-- `toValueLiteral()` - escapes values
-- Leading `$` or `_` makes injection slightly harder
+1. **Create GitHub Issue**
+   - Document what problem the PR solves
+   - Reference upstream PR number
+   - Note any modifications needed
 
-**Recommendation:**
-- Continue using sanitization functions
-- Prefer positional references (`by0`) for variable dimensions
-- Never concatenate user input directly into column names
-- Use parameterized queries when possible
+2. **Review Code Quality**
+   - Check for security issues
+   - Verify code style matches our fork
+   - Look for potential conflicts
 
-**Example of safe code:**
-```javascript
-// SAFE: using sanitization
-let col = self.toSafeColumnIdentifier(element.getKey());
-sql += `SELECT ${col} FROM table`;
+3. **Test Coverage**
+   - If PR has no tests, add them
+   - Run existing test suite
+   - Add integration tests for complex changes
 
-// SAFE: using positional reference
-sql += `SELECT by0, by1 FROM table`;
+4. **Documentation**
+   - Update README.md if API changes
+   - Update FORK.md to list adopted PR
+   - Document any modifications we made
 
-// UNSAFE: direct concatenation
-sql += `SELECT ${element.getKey()} FROM table`; // DON'T DO THIS
+5. **Commit Message**
+   - Use format: `Adopt upstream PR #XXXX: Description`
+   - Reference our issue number: `Update #N`
+   - Credit original author in commit
+
+### Example Workflow
+
+```bash
+# 1. Create issue documenting the adoption
+gh issue create --repo protobi/exceljs --title "Adopt upstream PR #2885: Add count metric for pivot tables"
+
+# 2. Create branch
+git checkout -b adopt-upstream-2885
+
+# 3. Cherry-pick or manually apply changes
+# Review and modify as needed
+
+# 4. Add tests if missing
+# Run test suite
+
+# 5. Commit with proper reference
+git commit -m "Update #6 Adopt upstream PR #2885: Add count metric for pivot tables
+
+Adds 'count' as an additional metric option for pivot tables alongside
+existing 'sum' metric. Includes comprehensive tests.
+
+Original PR: https://github.com/exceljs/exceljs/pull/2885
+Original Author: @dsilva01
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Co-Authored-By: dsilva01 <original-email@example.com>"
+
+# 6. Test and push
+npm test
+git push origin adopt-upstream-2885
+
+# 7. Document in FORK.md
 ```
 
 ---
 
-## Testing Requirements
+## Appendix: Complete PR List
 
-### 1. **Unit Tests** (sql-generator.js)
-- Test each `writeSql*` method outputs new naming convention
-- Verify quoted columns are properly escaped
-- Test edge cases (nulls, special characters)
+### All 100 Open PRs by Category
 
-### 2. **Integration Tests** (engine.js)
-- Execute generated SQL against test database
-- Verify result sets have expected column names
-- Test crosstabs, tuples, groups with new conventions
+**High Priority - Bug Fixes (6)**
+- #2915, #2973, #2962, #2978, #2956, #2851
 
-### 3. **Regression Tests**
-- Compare outputs before/after migration
-- Ensure statistical values match (name changed, values identical)
-- Test with real client datasets
+**Medium Priority - Features (5)**
+- #2885, #2991, #2903, #2983, #2876
 
-### 4. **Client Tests** (views/)
-- Test each view type renders correctly with new column names
-- Verify Excel/PowerPoint exports work
-- Test chart rendering (relies on specific column names)
+**Medium Priority - Enhancements (4)**
+- #2867, #2920, #2849, #2847
 
----
+**Low Priority - Maintenance (10)**
+- #2989, #2891, #2869, #2912, #2783, #2930, #2752, #2744, #2812, #2807
 
-## Open Questions
+**Under Review - Complex Changes (10)**
+- #2924, #2781, #2809, #2803, #2800, #2791, #2852, #2846, #2874, #2894
 
-1. **Should `_pct` become `$pct`?**
-   - Pro: More consistent (all output stats use `$`)
-   - Con: `_pct` is calculated (freq/basis), not a direct SQL aggregate
-   - **Recommendation:** Keep as `_pct` (it's derived, not a statistical primitive)
-
-2. **Should we support both conventions during migration?**
-   - Pro: Easier transition, non-breaking
-   - Con: More code complexity, larger result sets
-   - **Recommendation:** Yes for Phase 1, remove in Phase 4
-
-3. **Should CTE names also use `$`?**
-   - Example: `$target`, `$base`, `$body`
-   - **Recommendation:** No - CTEs are SQL internals, not output columns
-
-4. **How to handle column name conflicts in user data?**
-   - Example: User has a column named `$basis`
-   - **Recommendation:** Document reserved names, throw error if detected
+**Skip / Low Value (65)**
+- Various documentation fixes, minor tweaks, unclear PRs, or duplicates
 
 ---
 
-## References
+## Next Steps
 
-### Files Analyzed:
-- `app/util/sql-generator.js` (2,801 lines)
-- `src/engine.js`
-- `app/test/sql-generator-brief.js`
-- `app/test/data/writeSqlGroup.js`
-- `app/views/*.js` (66 references to freq/pct/bas, 77 to $mean/$sum/$basis)
-
-### Related Issues:
-- #806 - SQL column naming conventions (this analysis)
-
-### SQL Standards References:
-- PostgreSQL: Allows `$` in unquoted identifiers (must quote)
-- Vertica: Same as PostgreSQL
-- ANSI SQL: `$` not in standard, but widely supported
+1. **Create tracking issues** for Tier 1 PRs in our fork
+2. **Assign priority** based on user needs and fork roadmap
+3. **Begin adoption** with Phase 1 quick wins
+4. **Monitor upstream** for new PRs and merged changes
+5. **Update this document** quarterly or when significant PRs appear
 
 ---
 
-## Conclusion
-
-The current codebase uses a **hybrid convention** that has evolved organically:
-- `$name` for statistical measures (newer, more robust)
-- `_name` for intermediate/structural columns (older, more common)
-- Mixed usage in output columns due to historical evolution
-
-**Recommended Path Forward:**
-1. **Standardize on the hybrid approach** (preserve what works)
-2. **Consolidate aliases** (one name per concept)
-3. **Migrate incrementally** (support both, then deprecate)
-4. **Document clearly** (this spec becomes the standard)
-
-This balances:
-- ✅ Low collision risk (dollar sign)
-- ✅ Minimal migration effort (reuse existing patterns)
-- ✅ Clear semantics (distinguish stats from structure)
-- ✅ SQL compatibility (works in PostgreSQL/Vertica)
-
----
-
-*Analysis completed: 2025-11-04*
-*Analyst: Claude Code (Sonnet 4.5)*
-*Review status: Draft - pending stakeholder feedback*
+**Document Maintained By:** ExcelJS Fork Team (Protobi)
+**Last Updated:** 2025-11-07
+**Next Review:** 2026-02-07
