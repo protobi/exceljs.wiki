@@ -1,9 +1,9 @@
 # ExcelJS Upstream Pull Request Analysis
 
-**Analysis Date:** 2025-11-07
-**Repository:** exceljs/exceljs
-**Total Open PRs:** 100
-**Analysis Period:** July 2024 - November 2025
+* **Analysis Date:** 2025-11-07
+* **Repository:** exceljs/exceljs
+* **Total Open PRs:** 100
+* **Analysis Period:** July 2024 - November 2025
 
 ## Executive Summary
 
@@ -519,6 +519,6 @@ git push origin adopt-upstream-2885
 
 ---
 
-**Document Maintained By:** ExcelJS Fork Team (Protobi)
-**Last Updated:** 2025-11-07
-**Next Review:** 2026-02-07
+* **Document Maintained By:** ExcelJS Fork Team (Protobi)
+* **Last Updated:** 2025-11-07
+* **Next Review:** 2026-02-07
