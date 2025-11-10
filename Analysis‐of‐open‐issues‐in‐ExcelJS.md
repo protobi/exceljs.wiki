@@ -1,8 +1,8 @@
 # ExcelJS Upstream Issues Triage Strategy
 
-**Analysis Date:** 2025-11-10
-**Repository:** exceljs/exceljs
-**Total Open Issues:** 637
+**Analysis Date:** 2025-11-10  
+**Repository:** exceljs/exceljs  
+**Total Open Issues:** 637  
 **Analysis Focus:** Prioritization and resolution strategy for fork maintenance
 
 ---
@@ -155,28 +155,28 @@ We've merged **10 upstream PRs** that likely resolve **~325 open issues**:
 
 ### Phase 1: Validate Our Fixes (High Priority)
 
-**Goal:** Confirm which issues are already resolved by our merged PRs
+**Goal:** Confirm which issues are already resolved by our merged PRs  
 
-**Actions:**
+**Actions:**  
 1. Create test cases for top 20 most-reported issues
 2. Verify fixes in our fork
 3. Comment on upstream issues: "This appears to be fixed in [fork URL] via PR #XXXX"
 4. Track which issues we've validated
 
-**Timeline:** 2-3 weeks
+**Timeline:** 2-3 weeks  
 **Value:** High - Could demonstrate our fork resolves hundreds of issues
 
 ### Phase 2: Adopt Additional High-Value PRs (Medium Priority)
 
 **Goal:** Continue merging well-tested upstream PRs
 
-**Targets from pullrequest_analysis.md:**
+**Targets from pullrequest_analysis.md:**  
 - [#2991](https://github.com/exceljs/exceljs/pull/2991) - getFirstWorksheet() method (Complete, tested)
 - [#2962](https://github.com/exceljs/exceljs/pull/2962) - Handle missing 'r' attribute (Complete, tested)
 - [#2983](https://github.com/exceljs/exceljs/pull/2983) - ImageEditAs 'twoCell' option (Complete, tested)
 - [#2903](https://github.com/exceljs/exceljs/pull/2903) - Image removal support (Complete, extensive tests)
 
-**Timeline:** 1-2 months
+**Timeline:** 1-2 months  
 **Value:** Medium - Incremental improvements
 
 ### Phase 3: Address Critical Categories (Ongoing)
@@ -212,9 +212,9 @@ We've merged **10 upstream PRs** that likely resolve **~325 open issues**:
 
 ### Phase 4: Establish Fork as Viable Alternative
 
-**Goal:** Position fork as actively maintained alternative
+**Goal:** Position fork as actively maintained alternative  
 
-**Actions:**
+**Actions:**  
 1. Create "Fixes in Fork" wiki page listing resolved issues
 2. Update fork README highlighting fixes
 3. Comment on high-traffic issues directing to fork
@@ -335,7 +335,7 @@ These 50 issues have the most community engagement and likely represent the most
 
 The upstream repository's 637 open issues represent both a challenge and an opportunity:
 
-**Challenge:** Massive backlog, poor maintenance, many duplicates
+**Challenge:** Massive backlog, poor maintenance, many duplicates  
 **Opportunity:** Our fork has likely already fixed 40-50% of these issues
 
 **Next Steps:**
@@ -352,6 +352,6 @@ The key is **not** to try to fix all 637 issues, but to:
 
 ---
 
-**Document maintained by:** ExcelJS Fork Team (Protobi)
-**Last updated:** 2025-11-10
+**Document maintained by:** ExcelJS Fork Team (Protobi)  
+**Last updated:** 2025-11-10  
 **Next review:** 2026-02-10
