@@ -164,4 +164,4 @@ With SheetJS leaving npm and ExcelJS abandoned, there's a massive opportunity to
 
 **Yes, ExcelJS is worth maintaining - because there's no better alternative, and you're already winning.**
 
-The market needs a maintained, full-featured, truly-open-source Excel library. You're in position to provide it.
+The market needs a maintained, full-featured, truly-open-source Excel library. This fork is in a position to provide it.
