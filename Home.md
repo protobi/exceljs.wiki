@@ -6,7 +6,7 @@ https://github.com/protobi/exceljs/wiki/Analysis-of-open-pull-requests-in-ExcelJ
 ## Analysis of open issues
 https://github.com/protobi/exceljs/wiki/Analysis‐of‐open‐issues‐in‐ExcelJS
 
-## Analysis of Node.js Excel libraries
+## Analysis of alternative Node.js Excel libraries
 https://github.com/protobi/exceljs/wiki/nodejs_excel_library_landscape.md
 
 
