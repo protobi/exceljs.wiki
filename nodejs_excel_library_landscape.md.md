@@ -1,6 +1,6 @@
-# Node.js Excel Library Landscape Analysis (2025)
+# Node.js Excel Library Landscape (2025)
 
-Based on research, here's the current state of Excel libraries for Node.js:
+An analysis of available Excel libraries for Node.js and the rationale for maintaining this ExcelJS fork.
 
 ## Major Players
 
@@ -29,15 +29,16 @@ Based on research, here's the current state of Excel libraries for Node.js:
 - Last release: v4.4.0 (January 2024)
 - Last commit: January 12, 2024
 - Weekly downloads: ~2.9M
-- Open issues: 637 (this mess)
+- Open issues: 637 (86% unlabeled, poorly triaged)
 - Open PRs: 100+
 - License: MIT (truly free)
 
 **Pros:**
-- Full-featured (pivot tables, images, conditional formatting, etc.)
+- Full-featured (programmatic pivot tables, images, conditional formatting, etc.)
 - Rich styling without paid license
 - Large existing codebase and community
 - MIT license - truly open source
+- Supports features that alternatives require templates or paid licenses for
 
 **Cons:**
 - Original maintainer abandoned it
@@ -63,6 +64,7 @@ Based on research, here's the current state of Excel libraries for Node.js:
 - Smaller community
 - Less full-featured than ExcelJS
 - Lower adoption
+- Cannot create pivot tables programmatically (can preserve existing ones from templates)
 
 ### 4. excel4node
 **Status:** Maintained, but less clear
@@ -79,89 +81,104 @@ Based on research, here's the current state of Excel libraries for Node.js:
 - Smaller feature set
 - Limited community
 
-## The Verdict
+## Comparison Summary
 
-**There is NO clearly superior, actively-maintained, full-featured alternative.**
+Each library has trade-offs:
 
-Every option has significant drawbacks:
-- **SheetJS:** Left the ecosystem (npm/GitHub), requires Pro for features
-- **ExcelJS:** Abandoned, but most full-featured
-- **xlsx-populate:** Maintained but less powerful
-- **excel4node:** Limited features
+- **SheetJS:** Fast and popular, but moved off standard npm/GitHub; styling requires paid Pro license
+- **ExcelJS:** Most full-featured with no paid license, but upstream abandoned (11+ months without updates)
+- **xlsx-populate:** Actively maintained with good documentation, but less feature-complete
+- **excel4node:** Spec-compliant and maintained, but limited feature set
 
-## Strategic Assessment: Is Your Fork Worth It?
+No single option is clearly superior across all use cases. Selection depends on specific requirements (features needed, maintenance concerns, licensing preferences).
 
-### YES - Here's Why:
+## About This Fork (protobi/exceljs)
 
-1. **ExcelJS is the best technical solution** (when maintained)
-   - Most full-featured
-   - No paid licenses required
-   - MIT license - truly open
-   - Large existing codebase
+This fork represents an effort to maintain and improve ExcelJS following upstream abandonment.
 
-2. **You're already succeeding**
-   - Fixed 10+ critical PRs
-   - Resolved ~325 issues (50% of backlog)
-   - Active maintenance (unlike upstream)
-   - Pivot table leadership
+### What Has Been Done
 
-3. **Market need is HUGE**
-   - 2.9M weekly downloads shows demand
-   - No good alternatives
-   - SheetJS leaving npm creates vacuum
-   - Community desperate for maintained version
+**Merged Upstream PRs:**
+- 10 upstream PRs adopted with tests and documentation
+- Fixes for streaming, tables, images, dates, conditional formatting
+- See [pullrequest_analysis.md](pullrequest_analysis.md) for details
 
-4. **Low competition**
-   - Upstream abandoned
-   - No well-maintained alternatives
-   - xlsx-populate not feature-competitive
+**Issues Potentially Resolved:**
+- Approximately 325 of 637 upstream issues may be resolved by merged PRs
+- Focus on high-impact bugs (file corruption, data loss, streaming issues)
+- See [issues_triage_strategy.md](issues_triage_strategy.md) for analysis
 
-5. **Your fork could become THE standard**
-   - Publish as @protobi/exceljs on npm
-   - Advertise: "ExcelJS, actually maintained"
-   - Absorb frustrated upstream users
+**Active Maintenance:**
+- Regular PR review and merging
+- Issue tracking and validation
+- Test coverage for adopted changes
+- Documentation updates
 
-### The Opportunity
+### Why ExcelJS as a Base?
 
-**You're not maintaining an abandoned project - you're rescuing the best Excel library in the Node.js ecosystem.**
+**Technical Advantages:**
+- Most full-featured Node.js Excel library
+- No paid license required (unlike SheetJS Pro)
+- MIT license (truly open source)
+- Large existing codebase and community
 
-With SheetJS leaving npm and ExcelJS abandoned, there's a massive opportunity to:
-1. Become the de-facto maintained ExcelJS
-2. Capture frustrated users from both projects
-3. Build community around active maintenance
-4. Potentially commercialize (support, features, consulting)
+**Market Context:**
+- 2.9M weekly downloads (upstream)
+- Primary competitor (SheetJS) moved off npm/GitHub
+- Alternative libraries less feature-complete
+- Community seeking maintained alternative
 
-## Recommendation
+## Maintenance Strategy
 
-**CONTINUE - But with strategic positioning:**
+### Current Approach
 
-1. **Publish to npm as @protobi/exceljs**
-   - Make it discoverable
-   - "ExcelJS - Community Maintained Edition"
+1. **Selective PR Adoption**
+   - Review and merge well-tested upstream PRs
+   - Priority on bug fixes over new features
+   - Maintain test coverage for changes
+   - Document adopted changes
 
-2. **Market your differentiators**
-   - "Actually fixed 100+ bugs"
-   - "Active PR merging"
-   - "Responsive to issues"
-   - "No paid license required"
+2. **Issue Validation**
+   - Cross-reference upstream issues with merged PRs
+   - Test and validate fixes
+   - Document which issues are resolved
+   - Focus on high-impact problems
 
-3. **Don't try to fix everything**
-   - Focus on high-impact issues
-   - Merge well-tested PRs
-   - Ignore the noise (don't recreate the 637-issue mess)
+3. **Scope Management**
+   - Not attempting to fix all 637 upstream issues
+   - Focus on critical bugs (file corruption, data loss)
+   - Performance improvements where proven
+   - Maintain code quality over feature additions
 
-4. **Build community**
-   - Accept external PRs
-   - Regular releases
-   - Clear roadmap
+### Considerations for Users
 
-5. **Consider monetization** (if it grows)
-   - Support contracts
-   - Consulting for large implementations
-   - Premium features (but keep core free)
+**When to Use This Fork:**
+- Need features from stalled upstream PRs
+- Require fixes for critical bugs
+- Want actively maintained version
+- Need stable release cycle
 
-## Bottom Line
+**When to Consider Alternatives:**
+- Only need simple read/write operations → consider xlsx-populate
+- Need maximum performance for reading → consider SheetJS (with caveats)
+- Have specific feature needs → evaluate all options
 
-**Yes, ExcelJS is worth maintaining - because there's no better alternative, and you're already winning.**
+### Future Directions
 
-The market needs a maintained, full-featured, truly-open-source Excel library. This fork is in a position to provide it.
+**Potential Next Steps:**
+- Publish to npm for easier discovery
+- Establish regular release cadence
+- Build community contribution guidelines
+- Consider security audit of dependencies
+
+**Open Questions:**
+- Long-term maintenance model
+- Community governance structure
+- Relationship with upstream if it resumes
+- Scope boundaries (what to maintain vs. not)
+
+## Summary
+
+ExcelJS remains the most full-featured open-source Excel library for Node.js, despite upstream abandonment. This fork aims to provide continuity for users who depend on its capabilities, focusing on stability and bug fixes rather than extensive new development.
+
+The ecosystem lacks a clearly superior alternative, making maintenance of ExcelJS valuable for the community. However, realistic scope management and sustainable maintenance practices are essential for long-term viability.
